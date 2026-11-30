@@ -149,6 +149,7 @@ legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
         <label class="opt"><input type="radio" name="contact" value="no"> Tôi không muốn PT liên hệ</label>
       </fieldset>
       <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cf-turnstile" id="cfBox" data-sitekey="1x00000000000000000000AA" data-language="vi" data-theme="light"></div>
       <div class="msg" id="formMsg" role="status"></div>
       <button class="btn btn-primary" type="submit" id="submitBtn">Nhận lộ trình và bảng giá PT</button>
     </form>
@@ -210,6 +211,7 @@ legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
 </div>
 
 <button class="fab" id="fab" type="button"><span>Ưu đãi PT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="/common.js"></script>
 <script>
 const CONFIG = {
@@ -263,16 +265,19 @@ $("leadForm").addEventListener("submit", async e => {
   document.querySelectorAll(".err").forEach(el => el.textContent = errs[el.dataset.for] || "");
   msg.className = "msg";
   if (Object.keys(errs).length) return;
+  const cf = window.turnstile ? turnstile.getResponse() : "";
+  if (!cf) { msg.className = "msg bad"; msg.textContent = "Vui lòng xác nhận bạn không phải robot."; return; }
   const btn = $("submitBtn"), label = btn.textContent;
   btn.disabled = true; btn.textContent = "Đang gửi...";
   try {
-    await send({a: "reg", t: TOKEN, name, phone, nhanh: CONFIG.branch, people: "1", goi: ""});
+    await send({a: "reg", t: TOKEN, name, phone, nhanh: CONFIG.branch, people: "1", goi: "", cf});
     await send({a: "pick", t: TOKEN, goi: f.interest.value === "lop-nhom" ? "PT nhóm" : "PT 1:1", tuvan: f.contact.value === "yes" ? "Có" : "Không", khung: ""});
     ev("reg"); ev("pick");
     location.href = CONFIG.next;
   } catch (_) {
     msg.className = "msg bad"; msg.textContent = "Chưa gửi được. Vui lòng thử lại hoặc gọi 0938 80 16 55.";
     btn.disabled = false; btn.textContent = label;
+    if (window.turnstile) turnstile.reset();
   }
 });
 </script>

@@ -10,7 +10,7 @@ a{color:inherit}
 .page{max-width:640px;margin:0 auto;background:var(--surface);min-height:100vh}
 html.m .page{max-width:430px}
 html.m body{background:#d6d6d0}
-.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:64px}
+.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:0 16px;height:64px}
 .logo{display:flex;align-items:center}
 .logo img{display:block;height:40px;width:auto}
 .vt{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden}

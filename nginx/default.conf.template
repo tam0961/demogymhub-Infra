@@ -80,3 +80,4 @@ server {
 }
 
 include /etc/nginx/certs/booking-*.conf;
+include /etc/nginx/certs/promo-*.conf;

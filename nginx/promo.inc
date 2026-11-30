@@ -19,18 +19,17 @@ location ~ /\. {
 }
 
 location = / {
-  add_header Cache-Control "no-cache" always;
+  expires -1;
   try_files /promotion/index.html =404;
 }
 
 location = /uu-dai-pt {
-  add_header Cache-Control "no-cache" always;
+  expires -1;
   try_files /uu-dai-pt/index.html =404;
 }
 
 location ~* \.(png|jpg|css|js)$ {
   expires 7d;
-  add_header Cache-Control "public" always;
   try_files $uri =404;
 }
 

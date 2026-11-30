@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khuyến mãi | TH Gym & Fitness Quận 7</title>
+<meta name="description" content="Ưu đãi tháng 12 tại TH Gym & Fitness Quận 7. Đăng ký để nhận lộ trình huấn luyện và bảng giá PT.">
+<link rel="canonical" href="https://www.thgym.com/promotion">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css">
+<link rel="stylesheet" href="/room.css">
+<style>
+.banner[hidden]{display:none}
+.banner{background:#fcf9ee;aspect-ratio:1/1;max-width:1254px;margin:0 auto}
+.banner img{display:block;width:100%;height:100%;object-fit:cover}
+.promo{background:var(--surface);padding:14px 16px;display:grid;gap:10px;justify-items:center;text-align:center;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);font-weight:700;font-size:12px}
+h1{font-size:24px;line-height:1.2;margin:6px 0 2px;font-weight:800}
+h1 em{font-style:normal;color:var(--brand-deep)}
+.promo p{color:var(--muted);margin:0;max-width:40ch;font-size:14px;line-height:1.4}
+.cd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%;max-width:150px;text-align:center;align-self:center}
+.cd div{background:var(--side);border-radius:var(--r-s);padding:6px 4px}
+.cd strong{display:block;font-size:20px;line-height:1.2;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;color:#9ea3a9}
+.prices{padding:32px 20px 8px;background:var(--surface)}
+.prices h2{margin:0 0 12px;font-size:20px}
+.prices img{display:block;width:100%;height:auto;border-radius:var(--r-m);border:1px solid var(--line);margin-bottom:24px}
+.fab{position:fixed;right:16px;bottom:20px;height:52px;padding:0 20px;gap:8px;border-radius:999px;border:0;background:var(--brand);color:var(--brand-ink);font:700 16px inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:5}
+.fab:hover{filter:brightness(.96)}
+.fab[hidden]{display:none}
+.fab svg{width:22px;height:22px}
+html.m .fab{right:max(16px,calc(50% - 215px + 16px))}
+@media(min-width:641px){html:not(.m) .fab{right:max(16px,calc(50% - 320px + 16px))}}
+@media(min-width:900px){
+  html:not(.m) .page.wide{max-width:1080px}
+  html:not(.m) .promo{grid-template-columns:1fr auto;justify-items:start;text-align:left;padding:16px 40px;gap:40px}
+  html:not(.m) .promo h1{font-size:30px}
+  html:not(.m) .cd{width:150px}
+  html:not(.m) .prices{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:48px 40px 16px}
+  html:not(.m) .prices img{margin-bottom:0}
+  html:not(.m) .info{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start;padding:24px 40px 64px}
+  html:not(.m) .info h2{font-size:28px}
+  html:not(.m) .info-l{padding-top:8px}
+  html:not(.m) .info form{align-self:start}
+  html:not(.m) .fab{right:max(16px,calc(50% - 540px + 16px))}
+}
+.info h2#uu-dai-pt{display:inline-block;position:relative;padding:2px 12px;border-radius:var(--r-s);background:linear-gradient(100deg,var(--brand) 0%,#ffe27a 50%,var(--brand) 100%);background-size:220% 100%;color:var(--brand-ink);animation:shine 3s linear infinite,bob 2.4s ease-in-out infinite}
+.info form{animation:glow 2.4s ease-in-out infinite}
+.reveal .info-l,.reveal form{opacity:0;transform:translateY(24px)}
+.reveal.in .info-l{animation:rise .6s ease-out forwards}
+.reveal.in form{animation:rise .6s ease-out .15s forwards,glow 2.4s ease-in-out .8s infinite}
+.get li{animation:tick .5s ease-out both}
+.get li:nth-child(1){animation-delay:.5s}.get li:nth-child(2){animation-delay:.7s}.get li:nth-child(3){animation-delay:.9s}
+.flash{animation:flash 1.2s ease-out}
+@keyframes shine{from{background-position:200% 0}to{background-position:-20% 0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(245,183,0,0)}50%{box-shadow:0 0 0 6px rgba(245,183,0,.35)}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes tick{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes flash{0%{background:var(--brand-soft)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){
+  .info h2#uu-dai-pt,.info form,.reveal.in .info-l,.reveal.in form,.get li,.flash{animation:none}
+  .reveal .info-l,.reveal form{opacity:1;transform:none}
+}
+.info{padding:16px 20px 48px;background:var(--surface);display:grid;gap:24px}
+.info form{padding:20px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface-2)}
+.info h2{margin:0 0 12px;font-size:20px}
+.get{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.get li{padding-left:28px;position:relative;font-weight:600;font-size:15px}
+.get li::before{content:"\2713";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1}
+.info p.hot{margin:0;font-size:14px}
+.info p.hot a{font-weight:700;color:var(--brand-deep)}
+.info p{margin:0 0 16px;color:var(--muted)}
+#submitBtn{font-weight:700}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+form{display:grid;gap:16px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+input[type=text],input[type=tel]{width:100%;font:400 16px inherit;font-family:inherit;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--r-s)}
+input:focus{outline:none;border-color:var(--brand-deep);box-shadow:0 0 0 3px var(--brand-soft)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
+.opt{display:flex;gap:10px;align-items:center;font-size:15px;min-height:30px}
+.opt input{width:20px;height:20px;accent-color:var(--brand-deep)}
+.err{color:var(--bad);font-size:13px}
+.msg{display:none;padding:10px 12px;border-radius:var(--r-s);font-weight:600;font-size:14px}
+.msg.bad{display:block;background:#fbe7e7;color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="page wide">
+  <header class="top">
+    <a class="logo" href="/"><img src="/img/logo.png" alt="TH Gym &amp; Spa" width="165" height="40"></a>
+    <div class="vt" role="group" aria-label="Chế độ xem"><button id="vWeb" aria-pressed="true">Web</button><button id="vMob" aria-pressed="false">Mobile</button></div>
+  </header>
+
+  <div class="banner" id="banner" hidden><img src="/img/banner.png" alt="Mừng sinh nhật 3 tuổi, tặng bạn ưu đãi cực khủng: member giảm đến 50%, PT quà đến 8 triệu" width="1254" height="1254"></div>
+
+  <div class="promo">
+    <div class="ptext">
+      <span class="eyebrow">TH Gym &amp; Fitness Quận 7</span>
+      <h1>ƯU ĐÃI <em>THÁNG 12</em></h1>
+      <p>Gói Ecotime giảm đến 50% khi bắt đầu tập trước 14h hằng ngày.</p>
+    </div>
+    <div class="cd" role="timer">
+      <div><strong id="cdM">00</strong><span>Phút</span></div>
+      <div><strong id="cdS">00</strong><span>Giây</span></div>
+    </div>
+  </div>
+
+  <div class="prices">
+    <div class="pcol">
+      <h2>Bảng giá member</h2>
+      <img src="/img/gia-member-t12.png" alt="Ưu đãi đặc biệt tháng 12: 1 tháng 700.000đ, 3 tháng 1.990.000đ tặng 1 tháng, 6 tháng 2.990.000đ tặng 2 tháng, 12 tháng 4.290.000đ tặng 3 tháng" width="2000" loading="lazy">
+    </div>
+    <div class="pcol">
+      <h2>Gói Ecotime giảm 50%</h2>
+      <img src="/img/gia-ecotime-t12.png" alt="Gói Ecotime giảm 50% vào phòng tập trước 14h: 1 tháng 700.000đ, 3 tháng 1.100.000đ, 6 tháng 2.200.000đ, 12 tháng 4.000.000đ" width="2000" loading="lazy">
+    </div>
+  </div>
+
+  <div class="info reveal" id="info">
+<div class="info-l">
+      <h2 id="uu-dai-pt">Ưu đãi PT</h2>
+      <p>Điền thông tin bên dưới để nhận lộ trình huấn luyện, kết quả đạt được và bảng giá PT.</p>
+      <ul class="get">
+        <li>Lộ trình huấn luyện theo từng giai đoạn</li>
+        <li>Kết quả đạt được sau mỗi giai đoạn</li>
+        <li>Bảng giá PT 1:1 và lớp nhóm</li>
+      </ul>
+      <p class="hot">Cần gấp? Gọi <a href="tel:0938801655">0938 80 16 55</a></p>
+    </div>
+    <form id="leadForm" novalidate>
+      <label class="f">Họ và tên *
+        <input type="text" name="name" autocomplete="name" required>
+        <span class="err" data-for="name"></span>
+      </label>
+      <label class="f">Số điện thoại *
+        <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required>
+        <span class="err" data-for="phone"></span>
+      </label>
+      <fieldset>
+        <legend>Bạn quan tâm hình thức nào?</legend>
+        <label class="opt"><input type="radio" name="interest" value="pt-1-1" checked> PT 1:1</label>
+        <label class="opt"><input type="radio" name="interest" value="lop-nhom"> Lớp nhóm</label>
+      </fieldset>
+      <fieldset>
+        <legend>Bạn có muốn PT liên hệ tư vấn?</legend>
+        <label class="opt"><input type="radio" name="contact" value="yes" checked> Tôi muốn PT liên hệ tư vấn</label>
+        <label class="opt"><input type="radio" name="contact" value="no"> Tôi không muốn PT liên hệ</label>
+      </fieldset>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="msg" id="formMsg" role="status"></div>
+      <button class="btn btn-primary" type="submit" id="submitBtn">Nhận lộ trình và bảng giá PT</button>
+    </form>
+  </div>
+  <section class="rsec" id="khong-gian">
+    <div class="rhead">
+      <div class="kick">Không gian thật tại Quận 7</div>
+      <h2>Fit. Fierce. Fabulous.</h2>
+      <p>Hơn chục khu tập chuyên biệt: tạ tự do, máy cable, phòng Boxing, Functional và khu nghỉ ngơi.</p>
+    </div>
+    <div class="gallery">
+      <figure class="w2 h2"><img src="/img/room/khu-may.jpg" alt="Khu máy tập" loading="lazy"><figcaption>Khu máy tập</figcaption></figure>
+      <figure><img src="/img/room/cardio.jpg" alt="Khu cardio" loading="lazy"><figcaption>Cardio</figcaption></figure>
+      <figure><img src="/img/room/khu-ta-tu-do.jpg" alt="Bục tạ Olympic" loading="lazy"><figcaption>Bục tạ Olympic</figcaption></figure>
+      <figure class="h2"><img src="/img/room/boxing.jpg" alt="Phòng Boxing" loading="lazy"><figcaption>Phòng Boxing</figcaption></figure>
+      <figure><img src="/img/room/ta-don.jpg" alt="Khu tạ đơn" loading="lazy"><figcaption>Tạ đơn</figcaption></figure>
+      <figure><img src="/img/room/rack.jpg" alt="Khu power rack" loading="lazy"><figcaption>Power rack</figcaption></figure>
+      <figure class="w2"><img src="/img/room/cable.jpg" alt="Khu cable" loading="lazy"><figcaption>Khu cable</figcaption></figure>
+      <figure><img src="/img/room/functional.jpg" alt="Khu tập sàn gương" loading="lazy"><figcaption>Khu tập sàn</figcaption></figure>
+      <figure><img src="/img/room/may-lung.jpg" alt="Máy tập lưng, vai" loading="lazy"><figcaption>Máy lưng · vai</figcaption></figure>
+      <figure><img src="/img/room/lounge.jpg" alt="Khu nghỉ" loading="lazy"><figcaption>Khu nghỉ</figcaption></figure>
+      <figure><img src="/img/room/inbody.jpg" alt="Máy đo InBody" loading="lazy"><figcaption>Đo InBody</figcaption></figure>
+      <figure class="w2"><img src="/img/room/le-tan.jpg" alt="Quầy lễ tân" loading="lazy"><figcaption>Lễ tân</figcaption></figure>
+      <figure class="w2"><img src="/img/room/pt-2.jpg" alt="Khu tạ máy" loading="lazy"><figcaption>Khu tạ máy</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="rsec" id="vi-sao">
+    <div class="rhead">
+      <div class="kick">Vì sao chọn TH Gym</div>
+      <h2>True Gym · True Life</h2>
+    </div>
+    <div class="why">
+      <div><h3>Tổ hợp Gym &amp; Spa</h3><p>Tổ hợp Gym &amp; Spa đầu tiên tại Quận 7: tập xong thư giãn ngay tại chỗ.</p></div>
+      <div><h3>Thiết bị đầy đủ</h3><p>Máy nhập khẩu, khu tạ tự do, power rack, bục tạ Olympic, cable đa năng.</p></div>
+      <div><h3>Đo InBody miễn phí</h3><p>Theo dõi mỡ, cơ, nước trong cơ thể để biết chính xác bạn đang tiến bộ.</p></div>
+      <div><h3>PT tận tâm</h3><p>Giáo án riêng theo sức khỏe, ghi chú tiến độ sau mỗi buổi tập.</p></div>
+    </div>
+  </section>
+
+  <section class="rcontact" id="lien-he">
+    <div class="ph"><img src="/img/room/mat-tien.jpg" alt="Mặt tiền TH Gym &amp; Fitness Quận 7" loading="lazy"></div>
+    <div class="box">
+      <h2>Đến <span>TH Gym</span> Quận 7</h2>
+      <p>Liên hệ để đặt lịch tập thử và được tư vấn gói phù hợp.</p>
+      <ul class="clist">
+        <li><a href="tel:0938801655">0938 80 16 55</a><small>Hotline / Zalo tư vấn</small></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=TH+Gym+%26+Fitness+Qu%E1%BA%ADn+7" target="_blank" rel="noopener">Xem đường đi trên Google Maps</a><small>TH Gym &amp; Fitness - Quận 7, TP.HCM</small></li>
+        <li><a href="https://thgym.com" target="_blank" rel="noopener">thgym.com</a><small>Website</small></li>
+      </ul>
+      <div class="soc">
+        <a href="https://www.instagram.com/thgymquan7" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@thgymquan7" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@thgymquan7" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </section>
+  <div class="rfoot">&copy; 2026 <b>TH Gym &amp; Fitness</b> · True Gym True Life · @thgymquan7</div>
+</div>
+
+<button class="fab" id="fab" type="button"><span>Ưu đãi PT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
+<script src="/common.js"></script>
+<script>
+const CONFIG = {
+  sheetApi: "https://script.google.com/macros/s/AKfycby5hw4aqcxJtbn4GzPMbVWDw_8P9y9_HbFpOM-aar3JE39AoSUG93O8-7V5isiMleB2/exec",
+  branch: "PT",
+  next: "/uu-dai-pt"
+};
+const $ = id => document.getElementById(id);
+const rnd = () => [...crypto.getRandomValues(new Uint8Array(9))].map(x => (x % 36).toString(36)).join("");
+const store = { get(k){ try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch (_) {} } };
+const TOKEN = rnd();
+let vid = store.get("thg-v"); if (!vid) { vid = rnd(); store.set("thg-v", vid); }
+const qs = new URLSearchParams(location.search);
+const host = (() => { try { return document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (_) { return ""; } })();
+const src = { s: qs.get("utm_source") || host || "truc-tiep", m: qs.get("utm_medium") || "", c: qs.get("utm_campaign") || "promotion", r: host };
+const device = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop";
+const send = o => fetch(CONFIG.sheetApi, {method: "POST", mode: "no-cors", keepalive: true, headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(o)});
+const ev = e => send({a: "ev", v: vid, t: TOKEN, e, p: CONFIG.branch, ...src, d: device}).catch(() => {});
+const cleanPhone = v => { v = (v || "").replace(/[\s.\-()]/g, ""); if (/^\+84\d{9}$/.test(v)) return "0" + v.slice(3); if (/^84\d{9}$/.test(v)) return "0" + v.slice(2); return v; };
+if (!sessionStorage.getItem("promo-view")) { ev("view"); try { sessionStorage.setItem("promo-view", "1"); } catch (_) {} }
+
+const TIMER_MS = 15 * 60 * 1000;
+let end;
+try {
+  const saved = Number(localStorage.getItem("promoEnd"));
+  end = saved > 0 ? saved : Date.now() + TIMER_MS;
+  localStorage.setItem("promoEnd", end);
+} catch (_) { end = Date.now() + TIMER_MS; }
+function tick(){
+  const s = Math.floor(Math.max(0, end - Date.now())/1000), pad = n => String(n).padStart(2,"0");
+  $("cdM").textContent = pad(Math.floor(s/60));
+  $("cdS").textContent = pad(s%60);
+}
+setInterval(tick, 1000); tick();
+
+const target = $("uu-dai-pt"), fab = $("fab");
+fab.addEventListener("click", () => target.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}));
+new IntersectionObserver(([e]) => { fab.hidden = e.isIntersecting; }).observe(target);
+const info = $("info");
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { info.classList.add("in"); o.disconnect(); } }, {threshold: .2}).observe(info);
+fab.addEventListener("click", () => { info.classList.remove("flash"); void info.offsetWidth; info.classList.add("flash"); });
+
+$("leadForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, msg = $("formMsg");
+  if (f.website.value) return;
+  const name = f.name.value.trim(), phone = cleanPhone(f.phone.value);
+  const errs = {};
+  if (name.length < 2) errs.name = "Vui lòng nhập họ tên";
+  if (!/^0\d{9}$/.test(phone)) errs.phone = "Số điện thoại cần đủ 10 số, bắt đầu bằng 0";
+  document.querySelectorAll(".err").forEach(el => el.textContent = errs[el.dataset.for] || "");
+  msg.className = "msg";
+  if (Object.keys(errs).length) return;
+  const btn = $("submitBtn"), label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Đang gửi...";
+  try {
+    await send({a: "reg", t: TOKEN, name, phone, nhanh: CONFIG.branch, people: "1", goi: ""});
+    await send({a: "pick", t: TOKEN, goi: f.interest.value === "lop-nhom" ? "PT nhóm" : "PT 1:1", tuvan: f.contact.value === "yes" ? "Có" : "Không", khung: ""});
+    ev("reg"); ev("pick");
+    location.href = CONFIG.next;
+  } catch (_) {
+    msg.className = "msg bad"; msg.textContent = "Chưa gửi được. Vui lòng thử lại hoặc gọi 0938 80 16 55.";
+    btn.disabled = false; btn.textContent = label;
+  }
+});
+</script>
+</body>
+</html>

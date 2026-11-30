@@ -73,4 +73,10 @@ server {
   include /etc/nginx/conf.d/booking.inc;
 }
 
+server {
+  listen 80;
+  server_name promotion.thgym.com;
+  include /etc/nginx/conf.d/promo.inc;
+}
+
 include /etc/nginx/certs/booking-*.conf;

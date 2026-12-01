@@ -28,7 +28,7 @@ location = /uu-dai-pt {
   try_files /uu-dai-pt/index.html =404;
 }
 
-location ~* \.(png|jpg|css|js)$ {
+location ~* \.(png|jpg|webp|css|js)$ {
   expires 7d;
   try_files $uri =404;
 }

@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="/room.css">
 <style>
 .banner[hidden]{display:none}
-.banner{background:#fcf9ee;aspect-ratio:1/1;max-width:1254px;margin:0 auto}
-.banner img{display:block;width:100%;height:100%;object-fit:cover}
+.banner{background:#0f5132;max-width:1254px;margin:0 auto}
+.banner img{display:block;width:100%;height:auto}
 .promo{background:var(--surface);padding:14px 16px;display:grid;gap:10px;justify-items:center;text-align:center;border-bottom:1px solid var(--line)}
 .eyebrow{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);font-weight:700;font-size:12px}
 h1{font-size:24px;line-height:1.2;margin:6px 0 2px;font-weight:800}
@@ -92,7 +92,7 @@ legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
     <a class="logo" href="/"><img src="/img/logo.webp" alt="TH Gym &amp; Spa" width="165" height="40"></a>
   </header>
 
-  <div class="banner" id="banner" hidden><img src="/img/banner.webp" alt="Mừng sinh nhật 3 tuổi, tặng bạn ưu đãi cực khủng: member giảm đến 50%, PT quà đến 8 triệu" width="1254" height="1254"></div>
+  <div class="banner" id="banner"><picture><source media="(max-width:768px)" srcset="/img/banner-mobile.webp" width="564" height="553"><img src="/img/banner.webp" alt="Giáng sinh vàng ngập tràn ưu đãi: giảm đến 50%, chỉ từ 240K/tháng, tặng đến 3 tháng" width="960" height="574"></picture></div>
 
   <div class="promo">
     <div class="ptext">

@@ -268,7 +268,7 @@ $("leadForm").addEventListener("submit", async e => {
   const btn = $("submitBtn"), label = btn.textContent;
   btn.disabled = true; btn.textContent = "Đang gửi...";
   try {
-    const sent = send({a: "reg", t: TOKEN, name, phone, nhanh: CONFIG.branch, people: "1", goi: f.interest.value === "lop-nhom" ? "PT nhóm" : "PT 1:1", tuvan: f.contact.value === "yes" ? "Có" : "Không", khung: "", cf, pg: "promo"});
+    const sent = send({a: "reg", t: TOKEN, name, phone, nhanh: CONFIG.branch, people: "1", goi: f.interest.value === "lop-nhom" ? "PT nhóm" : "PT 1:1", tuvan: f.contact.value === "yes" ? "Có" : "Không", khung: "", cf, pg: "promo", src: src.s});
     await Promise.race([sent, new Promise(r => setTimeout(r, 1200))]);
     ev("reg"); ev("pick");
     location.href = CONFIG.next;

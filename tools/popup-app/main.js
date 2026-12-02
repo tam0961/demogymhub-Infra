@@ -1,7 +1,7 @@
 'use strict';
 // Ung dung popup check-in cho may le tan: chay khi mo may, cua so an, khi khach quet mat thi hien popup tren cung 10 giay roi tu tat.
 // Giao dien la trang /popup cua DemoGym (cung component voi popup tren web), nen cap nhat tren server la ung dung cap nhat theo.
-const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, screen } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, screen, shell } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -71,6 +71,12 @@ function load() { if (win) win.loadURL(`${SERVER}/popup`).catch(() => {}); }
 ipcMain.on('popup:visible', (_e, visible, height) => {
   if (loginMode) return;
   if (visible) show(height); else hide();
+});
+
+ipcMain.on('popup:open', (_e, p) => {
+  if (typeof p !== 'string' || !/^\/[A-Za-z0-9/_?=&%.-]*$/.test(p)) return;
+  shell.openExternal(SERVER + p);
+  hide();
 });
 
 function testPopup() {

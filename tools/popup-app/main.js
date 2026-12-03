@@ -1,7 +1,7 @@
 'use strict';
 // Ung dung popup check-in cho may le tan: chay khi mo may, cua so an, khi khach quet mat thi hien popup tren cung 10 giay roi tu tat.
 // Giao dien la trang /popup cua DemoGym (cung component voi popup tren web), nen cap nhat tren server la ung dung cap nhat theo.
-const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, screen, shell } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, screen, shell, powerMonitor, session } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -90,6 +90,10 @@ app.on('second-instance', () => { loginMode = true; load(); });
 app.whenReady().then(() => {
   if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: true });
   createWindow();
+  powerMonitor.on('resume', () => setTimeout(() => {
+    if (win) win.webContents.executeJavaScript("window.dispatchEvent(new Event('gh-resume'))").catch(() => {});
+  }, 3000));
+  setInterval(() => session.defaultSession.cookies.flushStore().catch(() => {}), 60000);
   tray = new Tray(nativeImage.createFromPath(path.join(__dirname, 'icon.png')).resize({ width: 16, height: 16 }));
   tray.setToolTip('TH Gym Popup check-in');
   tray.setContextMenu(Menu.buildFromTemplate([
@@ -99,5 +103,7 @@ app.whenReady().then(() => {
     { label: 'Thoát', click: () => app.quit() },
   ]));
 });
+
+app.on('before-quit', () => { session.defaultSession.cookies.flushStore().catch(() => {}); });
 
 app.on('window-all-closed', (e) => e.preventDefault());

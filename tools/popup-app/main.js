@@ -17,21 +17,22 @@ const readConfig = () => {
 const SERVER = String(readConfig().server || 'https://thgymhub.online').replace(/\/$/, '');
 const ORIGIN = new URL(SERVER).origin;
 
-const POPUP_W = 820;
+const POPUP_W = 720;
 let win = null;
 let tray = null;
 let loginMode = false;
 
-const place = (h) => {
+const place = (h, w) => {
   const wa = screen.getPrimaryDisplay().workArea;
   const height = Math.min(Math.max(h || 520, 200), wa.height - 16);
-  win.setContentSize(POPUP_W, height);
-  win.setPosition(Math.round(wa.x + (wa.width - POPUP_W) / 2), Math.round(wa.y + Math.max(8, (wa.height - height) / 3)));
+  const width = Math.min(Math.max(w || POPUP_W, 400), wa.width - 16);
+  win.setContentSize(width, height);
+  win.setPosition(Math.round(wa.x + (wa.width - width) / 2), Math.round(wa.y + Math.max(8, (wa.height - height) / 3)));
 };
 
-const show = (h) => {
+const show = (h, w) => {
   if (!win) return;
-  place(h);
+  place(h, w);
   win.setAlwaysOnTop(true, 'screen-saver');
   if (!win.isVisible()) win.showInactive();
 };
@@ -40,7 +41,7 @@ const hide = () => { if (win && win.isVisible()) win.hide(); };
 
 function createWindow() {
   win = new BrowserWindow({
-    width: POPUP_W, height: 520, show: false, frame: false, resizable: false, skipTaskbar: true, alwaysOnTop: true, title: 'TH Gym Popup',
+    width: POPUP_W, height: 520, show: false, frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false, resizable: false, skipTaskbar: true, alwaysOnTop: true, title: 'TH Gym Popup',
     icon: path.join(__dirname, 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' },
   });
@@ -68,9 +69,9 @@ function createWindow() {
 
 function load() { if (win) win.loadURL(`${SERVER}/popup`).catch(() => {}); }
 
-ipcMain.on('popup:visible', (_e, visible, height) => {
+ipcMain.on('popup:visible', (_e, visible, height, width) => {
   if (loginMode) return;
-  if (visible) show(height); else hide();
+  if (visible) show(height, width); else hide();
 });
 
 ipcMain.on('popup:open', (_e, p) => {

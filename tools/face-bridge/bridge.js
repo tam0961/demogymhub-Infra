@@ -252,6 +252,15 @@ async function setValidity(dev, job) {
   return `Da cap nhat ngay het han ma ${emp}: ${job.valid_to}`;
 }
 
+async function deleteUser(dev, job) {
+  const emp = String(job.employee_no);
+  const s = await hik(dev, 'POST', '/ISAPI/AccessControl/UserInfo/Search?format=json', { UserInfoSearchCond: { searchID: 'de' + Date.now(), searchResultPosition: 0, maxResults: 1, EmployeeNoList: [{ employeeNo: emp }] } });
+  const u = JSON.parse(s).UserInfoSearch;
+  if (!u || !(u.numOfMatches > 0)) return `Ma ${emp} khong con tren may`;
+  await hik(dev, 'PUT', '/ISAPI/AccessControl/UserInfoDetail/Delete?format=json', { UserInfoDetail: { mode: 'byEmployeeNo', EmployeeNoList: [{ employeeNo: emp }] } });
+  return `Da xoa ma ${emp} khoi may`;
+}
+
 const serverPaused = {};
 
 function startJobs(dev) {
@@ -269,7 +278,7 @@ function startJobs(dev) {
         let ok = true;
         let message;
         try {
-          message = job.kind === 'validity' ? await setValidity(dev, job) : await enroll(dev, job);
+          message = job.kind === 'validity' ? await setValidity(dev, job) : job.kind === 'delete' ? await deleteUser(dev, job) : await enroll(dev, job);
           log(`${dev.name}: ${message}`);
         } catch (e) {
           ok = false;

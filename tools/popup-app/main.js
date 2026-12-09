@@ -24,10 +24,10 @@ let loginMode = false;
 
 const place = (h, w) => {
   const wa = screen.getPrimaryDisplay().workArea;
-  const height = Math.min(Math.max(h || 520, 200), wa.height - 16);
-  const width = Math.min(Math.max(w || POPUP_W, 400), wa.width - 16);
+  const height = Math.min(Math.max(h || 520, 200), wa.height);
+  const width = Math.min(Math.max(w || POPUP_W, 400), wa.width);
   win.setContentSize(width, height);
-  win.setPosition(Math.round(wa.x + (wa.width - width) / 2), Math.round(wa.y + Math.max(8, (wa.height - height) / 3)));
+  win.setPosition(wa.x + wa.width - width, wa.y);
 };
 
 const show = (h, w) => {

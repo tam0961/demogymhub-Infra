@@ -39,6 +39,11 @@ location = /index.html {
   expires -1;
 }
 
+location ~ ^/ipad(/|$) {
+  expires -1;
+  try_files /ipad.html =404;
+}
+
 location / {
   expires -1;
   try_files $uri $uri/ /index.html;
